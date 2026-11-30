@@ -10,6 +10,7 @@ public class NoService {
 
     private static No topo;
 
+
     public NoService(){
         topo = null;
     }
@@ -72,19 +73,19 @@ public class NoService {
         if(topo == null){
             return new OrdenacaoResponse(OrderEnum.Order.PRE, "");
         }
-
-        return new OrdenacaoResponse(OrderEnum.Order.PRE,  pre(topo, ""));
+        String elementos = pre(topo, "");
+        return new OrdenacaoResponse(OrderEnum.Order.PRE,  elementos.substring(0, elementos.length()-3));
     }
 
     public String pre(No no, String resultado){
-        resultado += no.getNumero() + " ";
+        resultado += no.getNumero() + " - ";
 
         if(no.getEsquerda() != null){
-            resultado = pos(no.getEsquerda(), resultado);
+            resultado = pre(no.getEsquerda(), resultado);
         }
 
         if(no.getDireita() != null){
-            resultado = pos(no.getDireita(), resultado);
+            resultado = pre(no.getDireita(), resultado);
         }
 
 
@@ -96,11 +97,12 @@ public class NoService {
         if(topo == null){
             return new OrdenacaoResponse(OrderEnum.Order.POS, "");
         }
-
-        return new OrdenacaoResponse(OrderEnum.Order.POS,  pos(topo, ""));
+        String elementos = pos(topo, "");
+        return new OrdenacaoResponse(OrderEnum.Order.POS, elementos.substring(0, elementos.length()-3));
     }
 
     public String pos(No no, String resultado){
+
         if(no.getEsquerda() != null){
             resultado = pos(no.getEsquerda(), resultado);
         }
@@ -109,7 +111,7 @@ public class NoService {
             resultado = pos(no.getDireita(), resultado);
         }
 
-        resultado += no.getNumero() + " ";
+        resultado += no.getNumero() + " - ";
 
         return resultado;
     }
@@ -118,16 +120,17 @@ public class NoService {
         if(topo == null){
             return new OrdenacaoResponse(OrderEnum.Order.IN, "");
         }
-
-        return new OrdenacaoResponse(OrderEnum.Order.IN,  in(topo, ""));
+        String elementos = in(topo, "");
+        return new OrdenacaoResponse(OrderEnum.Order.IN,  elementos.substring(0, elementos.length()-3));
     }
 
     public String in(No no, String resultado){
+
         if(no.getEsquerda() != null){
             resultado = pos(no.getEsquerda(), resultado);
         }
 
-        resultado += no.getNumero() + " ";
+        resultado += no.getNumero() + " - ";
 
         if(no.getDireita() != null){
             resultado = pos(no.getDireita(), resultado);
